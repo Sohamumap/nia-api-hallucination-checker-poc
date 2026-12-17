@@ -1,0 +1,16 @@
+{
+ "library": "paylib",
+ "indexed_versions": ["1.8.0", "2.0.0", "2.3.0"],
+ "symbols": {
+  "paylib.Client": {"params": ["api_key", "timeout", "max_retries", "base_url"], "doc": "docs/client.md"},
+  "paylib.Client.charges.create": {"params": ["amount", "currency", "customer", "idempotency_key", "metadata"], "doc": "docs/charges.md#create",
+                                    "renamed_params": {"idempotencyKey": "idempotency_key", "cust": "customer"}},
+  "paylib.Client.charges.list": {"params": ["customer", "limit", "starting_after"], "doc": "docs/charges.md#list"},
+  "paylib.Client.refunds.create": {"params": ["charge", "amount", "reason"], "doc": "docs/refunds.md#create"},
+  "paylib.Client.payment_intents.confirm": {"params": ["intent_id", "payment_method"], "added_in": "2.0.0", "doc": "docs/intents.md#confirm"},
+  "paylib.Client.charges.capture_all": {"params": [], "removed_in": "2.0.0", "replacement": "paylib.Client.charges.capture", "doc": "docs/changelog.md#2.0.0"},
+  "paylib.Client.charges.capture": {"params": ["charge", "amount"], "doc": "docs/charges.md#capture"},
+  "paylib.webhooks.verify": {"params": ["payload", "signature", "secret", "tolerance"], "renamed_in": "2.3.0", "renamed_to": "paylib.webhooks.construct_event", "doc": "docs/webhooks.md"},
+  "paylib.webhooks.construct_event": {"params": ["payload", "signature", "secret", "tolerance"], "added_in": "2.3.0", "doc": "docs/webhooks.md"}
+ }
+}
